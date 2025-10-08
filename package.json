@@ -1,0 +1,154 @@
+{
+  "name": "editor-assistant",
+  "displayName": "Editor Assistant",
+  "description": "AI辅助图书编辑工具 - 命名实体检查",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Machine Learning"
+  ],
+  "activationEvents": [
+    "onCommand:editor-assistant.checkEntities",
+    "onCommand:editor-assistant.analyzeAllChapters",
+    "onCommand:editor-assistant.extractTitles",
+    "onCommand:editor-assistant.extractThirdLevelTitles",
+    "onCommand:editor-assistant.switchAIService"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "editor-assistant.checkEntities",
+        "title": "检查当前文件命名实体",
+        "category": "Editor Assistant"
+      },
+      {
+        "command": "editor-assistant.analyzeAllChapters",
+        "title": "分析所有章节命名实体",
+        "category": "Editor Assistant"
+      },
+      {
+        "command": "editor-assistant.extractTitles",
+        "title": "提取所有标题",
+        "category": "Editor Assistant"
+      },
+      {
+        "command": "editor-assistant.extractThirdLevelTitles",
+        "title": "提取三级标题",
+        "category": "Editor Assistant"
+      },
+      {
+        "command": "editor-assistant.switchAIService",
+        "title": "切换AI服务",
+        "category": "Editor Assistant"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "editor-assistant.entityView",
+          "name": "命名实体",
+          "when": "workspaceHasFolder"
+        },
+        {
+          "id": "editor-assistant.titleView",
+          "name": "标题结构",
+          "when": "workspaceHasFolder"
+        }
+      ]
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "editor-assistant.checkEntities",
+          "when": "resourceExtname == .md",
+          "group": "editor-assistant"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "editor-assistant.analyzeAllChapters",
+          "when": "explorerResourceIsFolder",
+          "group": "editor-assistant"
+        },
+        {
+          "command": "editor-assistant.extractTitles",
+          "when": "explorerResourceIsFolder",
+          "group": "editor-assistant"
+        },
+        {
+          "command": "editor-assistant.extractThirdLevelTitles",
+          "when": "explorerResourceIsFolder",
+          "group": "editor-assistant"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Editor Assistant",
+      "properties": {
+        "editor-assistant.aiProvider": {
+          "type": "string",
+          "enum": ["ollama", "deepseek"],
+          "default": "ollama",
+          "description": "AI服务提供商"
+        },
+        "editor-assistant.ollamaUrl": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Ollama API 地址"
+        },
+        "editor-assistant.model": {
+          "type": "string",
+          "default": "gemma3:1b",
+          "description": "使用的 Ollama 模型"
+        },
+        "editor-assistant.maxTokens": {
+          "type": "number",
+          "default": 2000,
+          "description": "最大生成令牌数"
+        },
+        "editor-assistant.deepseekApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "DeepSeek API 密钥"
+        },
+        "editor-assistant.deepseekModel": {
+          "type": "string",
+          "enum": ["deepseek-chat", "deepseek-reasoner", "deepseek-chat-v3.1", "deepseek-reasoner-v3.1"],
+          "default": "deepseek-chat",
+          "description": "DeepSeek 模型"
+        },
+        "editor-assistant.deepseekMaxTokens": {
+          "type": "number",
+          "default": 2000,
+          "description": "DeepSeek 最大生成令牌数"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "test-ollama": "node scripts/test-ollama.js",
+    "test-deepseek": "node scripts/test-deepseek.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "16.x",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "@typescript-eslint/parser": "^5.45.0",
+    "eslint": "^8.28.0",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "markdown-it": "^14.0.0"
+  }
+}

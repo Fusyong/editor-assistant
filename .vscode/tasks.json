@@ -6,8 +6,8 @@
             "script": "compile",
             "group": "build",
             "presentation": {
-                "panel": "shared",
-                "reveal": "silent"
+                "panel": "dedicated",
+                "reveal": "never"
             },
             "problemMatcher": "$tsc"
         },
@@ -16,7 +16,7 @@
             "script": "watch",
             "group": "build",
             "presentation": {
-                "panel": "shared",
+                "panel": "dedicated",
                 "reveal": "never"
             },
             "isBackground": true,
